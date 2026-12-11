@@ -1,11 +1,17 @@
 import { Injectable } from '@nestjs/common';
 import { CreatePoisDto } from './dto/create-pois.dto.js';
 import { UpdatePoisDto } from './dto/update-pois.dto.js';
+import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class PoisService {
+  constructor(private readonly a: PrismaService){}
   create(createPoisDto: CreatePoisDto) {
-    return 'This action adds a new pois';
+    return this.a.poi.create(
+      {
+        data:createPoisDto
+      }
+    );
   }
 
   findAll() {
